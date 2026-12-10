@@ -1,13 +1,14 @@
+
 type UserProfile = {
     id: number;
     username: string;
     settings?: {
-        notifications: boolean;
+        notifications?: boolean;
     };
 };
 
 // User with Settings and notifications
-let userWithNotifications: UserProfile = {
+const userWithNotifications: UserProfile = {
     id: 1,
     username: "Dorothy",
     settings: {
@@ -16,20 +17,16 @@ let userWithNotifications: UserProfile = {
 };
 
 // User with No settings
-let userWithoutSettings: UserProfile = {
+const userWithoutSettings: UserProfile = {
     id: 2,
     username: "Kisormoi"
-    
-    
 };
-// User with Settings and without notifications
 
-let settingsWithoutNotifications: UserProfile = {
+// User with Settings and without notifications
+const settingsWithoutNotifications: UserProfile = {
     id: 3,
     username: "DKisormoi",
-    settings: {
-        notifications: false
-    }
+    settings: {}
 };
 
 function isNotified(user: UserProfile): boolean {
@@ -45,4 +42,3 @@ console.log(settingsWithoutNotifications);
 console.log("Dorothy notified:", isNotified(userWithNotifications));
 console.log("Kisormoi notified:", isNotified(userWithoutSettings));
 console.log("DKisormoi notified:", isNotified(settingsWithoutNotifications));
-
